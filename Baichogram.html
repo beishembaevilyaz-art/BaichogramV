@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baichogram</title>
+<meta name="claude:search" content="Baichogram: маленькая соцсеть для друзей на русском в духе SpaceHey и старого MySpace. Есть анкета, топ-8 друзей, общая стена, лайки и комментарии.">
+<style>
+:root{color-scheme:light;--bg:#e5ebf7;--card:#fff;--ink:#111;--blue:#039;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1430;--card:#182248;--ink:#eee;--blue:#9bb8ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1430;--card:#182248;--ink:#eee;--blue:#9bb8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Verdana,Arial,sans-serif}
+header{background:#039;color:#fff;padding:14px}
+h1{margin:0;font-size:28px}h2{margin:-10px -10px 10px;padding:5px 10px;font-size:15px;background:#fc9;color:#c30}
+main{max-width:560px;margin:auto;padding:10px}
+.box{background:var(--card);border:1px solid #69c;padding:10px;margin-bottom:10px}
+input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid #69c;padding:8px;margin-bottom:8px}
+button{font:bold 14px Verdana,sans-serif;border:0;padding:8px 12px;background:#039;color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue);border:1px solid currentColor;margin:4px 4px 8px 0}
+.who{font-weight:bold;color:var(--blue)}
+.badge{font-size:11px;background:#039;color:#fff;border-radius:9px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+nav{display:flex;background:#69c}nav a{flex:1;text-align:center;padding:10px 2px;color:#000;font-weight:bold;text-decoration:none;font-size:13px}nav a[aria-current]{background:#fc9}[hidden]{display:none!important}.av{width:48px;height:48px;object-fit:cover;border:1px solid #69c;background:#9ab;vertical-align:middle;margin-right:8px}.card{border:1px solid #69c;padding:8px;margin-bottom:8px;overflow:hidden;overflow-wrap:anywhere}.card .av{float:left;width:110px;height:110px}.card h3{clear:both;margin:8px -8px 4px;padding:3px 8px;background:#69c;color:#000;font-size:13px}.card button{clear:both;display:block}small{opacity:.7}p{white-space:pre-wrap;overflow-wrap:anywhere}.c{margin:4px 0;overflow-wrap:anywhere}
+form.reply{display:flex;gap:6px}form.reply input{margin:0}
+
+:root,:root[data-theme],:root:not([data-theme="light"]){color-scheme:dark;--bg:#050b24;--card:#fff;--ink:#0a0f2c;--blue:#b00020}
+body{color:#fff;background:radial-gradient(#fff 1.5px,transparent 2px) 0 0/90px 110px,radial-gradient(#fff 1px,transparent 1.5px) 40px 50px/70px 80px,#050b24}
+header{background:#d0021b;border-bottom:6px solid #ffd400}
+nav{background:#06602f}nav a{color:#fff}nav a[aria-current]{background:#ffd400;color:#000}
+.box,.card{background:#fff;color:#0a0f2c;color-scheme:light;border:2px solid #ffd400}
+h2{background:#d0021b;color:#fff}.card h3{background:#06602f;color:#fff}
+input,textarea{border-color:#06602f}
+button{background:#d0021b}.badge{background:#06602f}
+:root,:root[data-theme],:root:not([data-theme="light"]){--blue:#8fb4ff}
+body{color:#dfe3ee;background-color:#0b0e17}
+header{background:#5c1620;border-color:#a88a3d}nav,.card h3{background:#153526}nav a{color:#dfe3ee}nav a[aria-current]{background:#a88a3d;color:#111}
+.box,.card{background:#151a28;color:#dfe3ee;color-scheme:dark;border:1px solid #333c55}
+h2{background:#5c1620;color:#fff}.card h3{color:#fff}input,textarea,select{border:1px solid #333c55}
+button{background:#8c2433}.badge{background:#24487a}.circle{border-color:#8c2433}
+select{display:block;width:100%;padding:8px;margin-top:6px;background:#151a28;color:inherit;font:inherit;clear:both}
+.media{display:block;max-width:100%;margin:6px 0}
+.circle{width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid #d0021b}
+</style>
+</head>
+<body>
+<header><h1>🎄 Baichogram</h1>с наступающим 2027!</header>
+<nav><a href="#profile">Профиль</a><a href="#people">Анкеты</a><a href="#friends">Друзья</a><a href="#wall">Стена</a></nav>
+<main>
+<div id="status" class="box">Загрузка…</div>
+<div id="me" data-p="profile"></div>
+<form id="prof" class="box" data-p="profile"><h2>Моя страница <span class="badge">🦈 Акула</span></h2>
+<label>Аватарка <input id="file" type="file" accept="image/*"></label>
+<input id="name" maxlength="30" placeholder="Твоё имя" required>
+<input id="mood" maxlength="60" placeholder="Настроение">
+<input id="music" maxlength="80" placeholder="Любимая музыка">
+<textarea id="about" rows="2" maxlength="300" placeholder="Обо мне"></textarea>
+<button id="save">Сохранить</button></form>
+<div class="box" data-p="friends"><h2>Друзья (топ-8)</h2><div id="top"></div></div>
+<div class="box" data-p="people"><h2>Анкеты</h2><div id="people"></div></div>
+<form id="new" class="box" data-p="wall"><h2>Стена</h2>
+<textarea id="text" rows="3" maxlength="600" placeholder="Что нового, досум?"></textarea>
+<div id="up" hidden><label>Фото или видео <input id="media" type="file" accept="image/*,video/*"></label>
+<label><input id="round" type="checkbox" style="width:auto"> Видео кружком</label></div>
+<input id="song" type="url" placeholder="Ссылка на музыку (https://…)">
+<button>Опубликовать</button>
+</form>
+<div id="feed" data-p="wall"></div>
+</main>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let me=rid();
+try{me=localStorage.getItem("me")||me;localStorage.setItem("me",me);$("name").value=localStorage.getItem("name")||""}catch(e){}
+const status=t=>{$("status").textContent=t;$("status").hidden=!t};
+const show=()=>{const h=location.hash.slice(1),p=["profile","people","friends","wall"].includes(h)?h:"profile";
+ document.querySelectorAll("[data-p]").forEach(e=>e.hidden=e.dataset.p!==p);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))};
+onhashchange=show;show();
+let db=null,assets=null;
+try{db=await window.claude?.use("db")}catch(e){}
+window.claude?.use("assets").then(a=>{assets=a;$("up").hidden=!a},()=>{});
+if(!db){status("Лента пока недоступна. Открой опубликованную страницу, войдя в аккаунт Claude.");return}
+const fail=()=>status("Не получилось сохранить. Проверь интернет и права доступа у владельца страницы.");
+let posts=[],likes=[],comments=[];
+const cards=new Map();
+function card(p){
+ const root=el("article","box"),head=el("div");
+ const img=pic();head.append(img,el("span","who",p.name),el("span","badge","🦈 Акула")," ",el("small","",new Date(p.t).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})));
+ const like=el("button","ghost"),list=el("div"),form=el("form","reply"),inp=el("input");
+ inp.placeholder="Ответить";inp.maxLength=300;inp.required=true;
+ form.append(inp,el("button","","Отправить"));
+ like.onclick=()=>{const id=p.id+"_"+me,old=likes.find(l=>l.id===id);
+  db.doc("likes/"+id).set({post:p.id,on:!old?.on}).catch(fail)};
+ form.onsubmit=async e=>{e.preventDefault();const name=$("name").value.trim();
+  if(!name){location.hash="profile";return}
+  const text=inp.value.trim();if(!text)return;
+  try{await db.doc("comments/"+rid()).set({post:p.id,name,text,t:Date.now()});inp.value=""}catch(x){fail()}};
+ root.append(head,el("p","",p.text));
+ if(/^[\w-]+$/.test(p.file||"")){const v=p.kind==="video",m=el(v?"video":"img","media"+(v&&p.round?" circle":""));m.src="/_blob/"+p.file;if(v){m.controls=true;m.playsInline=true;m.preload="metadata"}else m.alt="Фото";root.append(m)}
+ if(p.link?.startsWith("https://")){const a=el("a","who","🎵 Слушать");a.href=p.link;a.target="_blank";a.rel="noopener";root.append(a,el("br"))}
+ root.append(like,list,form);
+ return{root,like,list,img};
+}
+function draw(){
+ posts.forEach((p,i)=>{
+  let c=cards.get(p.id);
+  if(!c){c=card(p);cards.set(p.id,c);const next=posts.slice(i+1).map(x=>cards.get(x.id)).find(Boolean);$("feed").insertBefore(c.root,next?next.root:null)}
+  c.like.textContent="+aura "+likes.filter(l=>l.post===p.id&&l.on).length;
+  c.img.src=pic(people.find(x=>x.id===p.uid)).src;
+  c.list.replaceChildren(...comments.filter(m=>m.post===p.id).sort((a,b)=>a.t-b.t).map(m=>{const d=el("div","c");d.append(el("span","who",m.name+": "),m.text);return d}));
+ });
+ drawPeople();
+ for(const[id,c]of cards)if(!posts.some(p=>p.id===id)){c.root.remove();cards.delete(id)}
+}
+const watch=(q,set)=>q.onSnapshot(s=>{set(s.docs.map(d=>({id:d.id,...d.data()})));draw()},()=>status("Не удалось загрузить ленту."));
+let people=[],loaded=false,dirty=false;
+const mine=()=>people.find(x=>x.id===me);
+let av="";
+const blank="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Ctext x='1' y='7' font-size='7'%3E🦈%3C/text%3E%3C/svg%3E";
+const pic=x=>{const i=el("img","av");i.alt="";i.src=x?.av?.startsWith("data:image/")?x.av:blank;return i};
+const aura=id=>likes.filter(l=>l.on&&posts.some(p=>p.id===l.post&&p.uid===id)).length;
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const c=el("canvas");c.width=c.height=128;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);av=c.toDataURL("image/jpeg",.7);dirty=true;$("save").textContent="Сохранить"};
+  im.onerror=()=>status("Это фото не открылось, попробуй другое.");im.src=r.result};r.readAsDataURL(f)};
+function drawPeople(){
+ const m=mine(),top=m?.top||[];
+ if(m&&!dirty)for(const k of["name","mood","music","about"])$(k).value=m[k]||"";
+ const row=x=>{const d=el("div","card");d.append(pic(x),el("span","who",x.name),el("span","badge","🦈 Акула"),el("div","",x.mood?"Настроение: "+x.mood:""),el("div","","Aura: "+aura(x.id)),el("h3","","Обо мне"),el("div","",x.about||"Пока ничего"),el("h3","","Музыка"),el("div","",x.music||"Не указана"));
+  if(x.id!==me){const on=top.includes(x.id),b=el("button","ghost",on?"Убрать из топа":"В топ-8");
+   b.onclick=()=>{if(!m){status("Сначала сохрани свою страницу.");scrollTo(0,0);return}
+    if(!on&&top.length>=8){status("В топе уже 8 человек.");return}
+    const{id,...data}=m;db.doc("profiles/"+me).set({...data,top:on?top.filter(i=>i!==x.id):[...top,x.id]}).catch(fail)};d.append(b);
+   const sel=el("select");sel.setAttribute("aria-label","Кто он тебе");
+   for(const v of["","Доске","Джига","Далбан"]){const o=el("option","",v||"Кто он тебе?");o.value=v;sel.append(o)}
+   sel.value=m?.rel?.[x.id]||"";
+   sel.onchange=()=>{if(!m){status("Сначала сохрани свою страницу.");scrollTo(0,0);sel.value="";return}
+    const{id,...data}=m;db.doc("profiles/"+me).set({...data,rel:{...data.rel,[x.id]:sel.value}}).catch(fail)};
+   d.append(sel)}
+  return d};
+ $("people").replaceChildren(...people.map(row));
+ $("me").replaceChildren(...(m?[row(m)]:[]));
+ const fr=top.map(id=>people.find(x=>x.id===id)).filter(Boolean);
+ $("top").replaceChildren(...(fr.length?fr.map(row):[el("div","","Пока пусто. Добавь друзей в разделе «Анкеты».")]));
+}
+$("prof").oninput=()=>dirty=true;
+$("prof").onsubmit=async e=>{e.preventDefault();if(!loaded)return;
+ const d={rel:mine()?.rel||{},top:mine()?.top||[],av:av||mine()?.av||""};for(const k of["name","mood","music","about"])d[k]=$(k).value.trim();
+ if(!d.name)return;
+ try{localStorage.setItem("name",d.name)}catch(x){}
+ try{await db.doc("profiles/"+me).set(d);dirty=false;$("save").textContent="Сохранено"}catch(x){fail()}};
+db.collection("profiles").onSnapshot(s=>{people=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;drawPeople()},fail);
+watch(db.collection("posts").orderBy("t","desc").limit(100),v=>{posts=v;status(v.length?"":"Пока тихо. Напиши первый пост!")});
+watch(db.collection("likes"),v=>likes=v);
+watch(db.collection("comments"),v=>comments=v);
+$("new").onsubmit=async e=>{e.preventDefault();
+ const name=$("name").value.trim(),text=$("text").value.trim();
+ if(!name){location.hash="profile";return}
+ const f=assets&&$("media").files[0],link=$("song").value.trim();
+ if(!text&&!f&&!link)return;
+ const btn=$("new").querySelector("button");btn.disabled=true;
+ try{const post={uid:me,name,text,t:Date.now()};if(link.startsWith("https://"))post.link=link;
+  if(f){status("Загружаю файл…");const u=await assets.upload(f);post.file=u.id;post.kind=f.type.startsWith("video")?"video":"image";post.round=$("round").checked}
+  await db.doc("posts/"+rid()).set(post);$("new").reset();status("")}
+ catch(x){status("Не удалось отправить: "+(x?.message||"проверь интернет и доступ"))}
+ btn.disabled=false};
+})();
+</script>
+</body>
+</html>
